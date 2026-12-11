@@ -52,6 +52,12 @@ function iq_multidomain_domain_theme_switch_preprocess_pattern_views_row(array &
 
   foreach ($options['pattern_mapping'] as $mapping) {
     $field_name = $mapping['source'];
+    // A display can inherit the row mapping but override its fields, so a
+    // mapped field may not exist on the current display. Skip it instead of
+    // failing the whole page.
+    if (!isset($view->field[$field_name])) {
+      continue;
+    }
     $field = $view->field[$field_name];
     $field_output = $view->style_plugin->getField($row->index, $field_name);
     if ($row_plugin->isFieldVisible($field, $field_output)) {
